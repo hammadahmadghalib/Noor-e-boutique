@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unstitched Collection | Luxe Threads</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fcfcfb;
+            color: #1a1a1a;
+            overflow-x: hidden;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f0ede8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c9a96e;
+            border-radius: 10px;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 60px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+            transition: 0.3s;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #1a1a1a;
+        }
+
+        .logo span {
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 5px;
+            color: #c9a96e;
+            display: inline-block;
+            margin-left: 4px;
+        }
+
+        nav {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #1a1a1a;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #c9a96e;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #c9a96e;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* ===== COLLECTION BANNER ===== */
+        .collection-banner {
+            position: relative;
+            height: 75vh;
+            min-height: 480px;
+            background: linear-gradient(165deg, #faf8f4 0%, #f2efe9 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .collection-banner::before {
+            content: '';
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(201, 169, 110, 0.10) 0%, transparent 70%);
+            top: -250px;
+            right: -150px;
+            z-index: 0;
+        }
+
+        .collection-banner::after {
+            content: '✦';
+            position: absolute;
+            font-size: 300px;
+            color: rgba(201, 169, 110, 0.06);
+            bottom: -80px;
+            left: -80px;
+            z-index: 0;
+        }
+
+        .banner-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            padding: 20px;
+            animation: fadeUp 1s ease forwards;
+        }
+
+        .banner-content .tag {
+            display: inline-block;
+            background: rgba(201, 169, 110, 0.15);
+            padding: 6px 22px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #c9a96e;
+            border-radius: 30px;
+            margin-bottom: 20px;
+        }
+
+        .banner-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 54px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+            line-height: 1.15;
+        }
+
+        .banner-content h2 span {
+            color: #c9a96e;
+            font-style: italic;
+        }
+
+        .banner-content p {
+            font-size: 18px;
+            color: #5a5a5a;
+            font-weight: 300;
+            margin: 12px 0 28px;
+            line-height: 1.8;
+        }
+
+        .banner-content .shop-btn {
+            display: inline-block;
+            background: #1a1a1a;
+            color: #fff;
+            padding: 16px 40px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            transition: 0.4s ease;
+        }
+
+        .banner-content .shop-btn:hover {
+            background: #c9a96e;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(201, 169, 110, 0.35);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== FILTER BAR ===== */
+        .filter-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 60px 10px 60px;
+            font-size: 14px;
+            color: #555;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-bottom: 1px solid #f0ede8;
+        }
+
+        .filter-bar span {
+            font-weight: 300;
+            color: #888;
+        }
+
+        .filter-bar select {
+            padding: 8px 18px;
+            border: 1.5px solid #eae8e4;
+            border-radius: 30px;
+            font-size: 13px;
+            background: #fff;
+            color: #1a1a1a;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .filter-bar select:focus {
+            border-color: #c9a96e;
+            box-shadow: 0 0 0 4px rgba(201, 169, 110, 0.1);
+        }
+
+        /* ===== SECTION TITLE ===== */
+        .section-title {
+            text-align: center;
+            padding: 40px 20px 8px;
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 600;
+            color: #1a1a1a;
+            letter-spacing: 0.5px;
+        }
+
+        .section-title span {
+            color: #c9a96e;
+        }
+
+        .section-sub {
+            text-align: center;
+            font-size: 15px;
+            color: #777;
+            font-weight: 300;
+            margin-top: -6px;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        /* ===== PRODUCT GRID ===== */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 28px;
+            padding: 0 60px 60px 60px;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+        }
+
+        .image-box {
+            position: relative;
+            width: 100%;
+            padding-top: 125%;
+            overflow: hidden;
+            background: #f5f3ef;
+        }
+
+        .image-box img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .product-card:hover .image-box img {
+            transform: scale(1.06);
+        }
+
+        .image-box .badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: #1a1a1a;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 4px 14px;
+            border-radius: 30px;
+            z-index: 2;
+        }
+
+        .image-box .badge.new {
+            background: #c9a96e;
+        }
+
+        .product-card .product-info {
+            padding: 16px 18px 18px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card h3 {
+            font-size: 15px;
+            font-weight: 500;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+            line-height: 1.4;
+        }
+
+        .product-card .product-meta {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 6px;
+        }
+
+        .product-card .price {
+            font-size: 17px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin: 6px 0 10px;
+        }
+
+        .product-card .price .old {
+            font-weight: 400;
+            color: #aaa;
+            text-decoration: line-through;
+            margin-right: 8px;
+            font-size: 14px;
+        }
+
+        .product-card .price .sale-price {
+            color: #c9a96e;
+        }
+
+        .product-card button {
+            margin-top: auto;
+            padding: 12px;
+            width: 100%;
+            background: #1a1a1a;
+            color: #fff;
+            border: none;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s ease;
+            letter-spacing: 0.3px;
+        }
+
+        .product-card button:hover {
+            background: #c9a96e;
+            transform: scale(1.02);
+            box-shadow: 0 8px 24px rgba(201, 169, 110, 0.3);
+        }
+
+        /* ===== CATEGORY NAVIGATION ===== */
+        .category-nav {
+            text-align: center;
+            padding: 30px 60px 50px;
+            background: #faf8f4;
+        }
+
+        .category-nav h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 18px;
+            color: #1a1a1a;
+        }
+
+        .cat-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .cat-links a {
+            text-decoration: none;
+            color: #555;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 24px;
+            border-radius: 30px;
+            transition: 0.3s;
+            border: 1.5px solid transparent;
+        }
+
+        .cat-links a:hover,
+        .cat-links a.active {
+            background: #1a1a1a;
+            color: #fff;
+            border-color: #1a1a1a;
+        }
+
+        .cat-links a.active {
+            background: #c9a96e;
+            border-color: #c9a96e;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: #1a1a1a;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 40px 60px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .footer .footer-logo span {
+            color: #c9a96e;
+        }
+
+        .footer .footer-social {
+            display: flex;
+            gap: 16px;
+        }
+
+        .footer .footer-social a {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 18px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer .footer-social a:hover {
+            color: #c9a96e;
+            transform: translateY(-2px);
+        }
+
+        .footer .footer-bottom {
+            width: 100%;
+            text-align: center;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.3);
+            padding-top: 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            margin-top: 12px;
+        }
+
+        /* ===== POPUP ===== */
+        .order-popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .popup-content {
+            background: #fff;
+            padding: 40px 36px 36px;
+            width: 380px;
+            max-width: 92%;
+            border-radius: 24px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.2);
+        }
+
+        .popup-content .close-btn {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            font-size: 28px;
+            font-weight: 300;
+            cursor: pointer;
+            color: #aaa;
+            transition: 0.3s;
+            line-height: 1;
+        }
+
+        .popup-content .close-btn:hover {
+            color: #1a1a1a;
+            transform: rotate(90deg);
+        }
+
+        .popup-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .popup-content .popup-sub {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .popup-content .product-preview {
+            background: #f5f3ef;
+            padding: 8px 14px;
+            border-radius: 40px;
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 500;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+        }
+
+        .popup-content input {
+            width: 100%;
+            padding: 13px 16px;
+            margin: 8px 0;
+            border: 1.5px solid #eae8e4;
+            border-radius: 12px;
+            font-size: 14px;
+            transition: 0.3s;
+            background: #fafaf9;
+            outline: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .popup-content input:focus {
+            border-color: #c9a96e;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(201, 169, 110, 0.1);
+        }
+
+        .popup-content .confirm-btn {
+            width: 100%;
+            padding: 14px;
+            background: #1a1a1a;
+            color: #fff;
+            border: none;
+            border-radius: 40px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+            letter-spacing: 0.3px;
+        }
+
+        .popup-content .confirm-btn:hover {
+            background: #c9a96e;
+            box-shadow: 0 8px 28px rgba(201, 169, 110, 0.3);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1100px) {
+            .products {
+                grid-template-columns: repeat(3, 1fr);
+                padding: 0 30px 40px;
+                gap: 20px;
+            }
+            .header {
+                padding: 14px 30px;
+            }
+            .filter-bar {
+                padding: 14px 30px 8px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+                padding: 0 16px 30px;
+                gap: 16px;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 10px;
+                padding: 12px 16px;
+            }
+
+            nav {
+                gap: 16px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav a {
+                font-size: 13px;
+            }
+
+            .collection-banner {
+                height: 60vh;
+                min-height: 380px;
+            }
+
+            .banner-content h2 {
+                font-size: 36px;
+            }
+
+            .banner-content p {
+                font-size: 16px;
+            }
+
+            .filter-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 12px 16px 8px;
+                gap: 8px;
+            }
+
+            .section-title {
+                font-size: 26px;
+                padding: 30px 16px 6px;
+            }
+
+            .footer {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px 16px 20px;
+                gap: 16px;
+            }
+
+            .footer .footer-social {
+                justify-content: center;
+            }
+
+            .popup-content {
+                padding: 30px 20px 24px;
+            }
+
+            .cat-links {
+                gap: 12px;
+            }
+
+            .cat-links a {
+                font-size: 12px;
+                padding: 6px 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+                padding: 0 10px 20px;
+            }
+
+            .product-card .product-info {
+                padding: 10px 10px 12px;
+            }
+
+            .product-card h3 {
+                font-size: 13px;
+            }
+
+            .product-card .price {
+                font-size: 14px;
+            }
+
+            .product-card button {
+                font-size: 11px;
+                padding: 10px;
+            }
+
+            .banner-content h2 {
+                font-size: 28px;
+            }
+
+            .banner-content .shop-btn {
+                padding: 12px 28px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <div class="logo">
+            LUXE <span>THREADS</span>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="unstitched.html" style="color:#c9a96e;">Unstitched</a>
+            <a href="luxury.html">Luxury</a>
+            <a href="sale.html">Sale</a>
+            <a href="https://wa.me/923199608782" target="_blank">Contact</a>
+        </nav>
+    </header>
+
+    <!-- ===== COLLECTION BANNER ===== -->
+    <section class="collection-banner">
+        <div class="banner-content">
+            <span class="tag">✦ Premium Quality</span>
+            <h2>Unstitched <span>Collection</span></h2>
+            <p>Discover our premium designer 3-piece suits<br />crafted for elegance and comfort</p>
+            <a href="#products" class="shop-btn">Explore Collection</a>
+        </div>
+    </section>
+
+    <!-- ===== FILTER BAR ===== -->
+    <section class="filter-bar">
+        <span>Showing 1–12 of 12 products</span>
+        <select>
+            <option>Sort by: Featured</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+        </select>
+    </section>
+
+    <!-- ===== SECTION TITLE ===== -->
+    <h2 class="section-title">Our <span>Unstitched</span> Collection</h2>
+    <p class="section-sub">— Premium fabrics, timeless designs —</p>
+
+    <!-- ===== PRODUCT GRID ===== -->
+    <section class="products" id="products">
+
+        <!-- 1 -->
+        <div class="product-card">
+            <div class="image-box">
+                <span class="badge new">NEW</span>
+                <img src="images/u1.jpg" alt="Elara Printed Lawn">
+            </div>
+            <div class="product-info">
+                <h3>Elara Printed Lawn</h3>
+                <div class="product-meta">3-Piece Unstitched</div>
+                <div class="price">Rs. 5,500</div>
+                <button onclick="openForm('Elara Printed Lawn','5500')">Buy Now</button>
+            </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="product-card">
+            <div class="image-box">
+                <img src="images/u2.jpg" alt="Ziva Summer Lawn">
+            </div>
+            <div class="product-info">
+                <h3>Ziva Summer Lawn</h3>
+                <div class="product-meta">3-Piece Unstitched</div>
+                <div class="price">Rs. 5,800</div>
+                <button onclick="openForm('Ziva Summer Lawn','5800')">Buy Now</button>
+            </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="product-card">
+            <div class="image-box">
+                <img src="images/u3.jpg" alt="Rhea Printed Set">
+            </div>
+            <div class="product-info">
+                <h3>Rhea Printed Set</h3>
+                <div class="product-meta">3-Piece Unstitched</div>
+                <div class="price">Rs. 5,200</div>
+                <button onclick="openForm('Rhea Printed Set','5200')">Buy Now</button>
+            </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="product-card">
+            <div class="image-box">
+                <img src="images/u4.jpg" alt="Sana Lawn Collection">
+            </div>
+            <div class="product-info">
+                <h3>Sana Lawn Collection</h3>
+                <div class="product-meta">3-Piece Unstitched</div>
+                <div class="price">Rs. 5,900</div>
+                <button onclick="openForm('Sana Lawn Collection','5900')">Buy Now</button>
+            </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="product-card">
+            <div class="image-box">
+                <img src="images/u5.jpg" alt="Mehak Daily Wear">
+            </div>
+            <div class="product-info">
+                <h3>Mehak Daily Wear</h3>
+                <div class="product-meta">3-Piece Unstitched</div>
+                <div class="price">Rs. 5,300</div>
+                <button onclick="openForm('Mehak Daily Wear','5300')">Buy Now</button>
+            </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="product-card">
+            <div class="image-box">
+                <span class="badge new">NEW</span>
+                <img src="images/u6.jpg" alt="Zeenat Printed Lawn">
+            </div>
+            <div class="product-info">
+                <h3>Zeenat Printed Lawn</h3>
+                <div class="product-meta">3-Piece Unstitched</div>
+                <div class="price">Rs. 5,700</div>
+                <button onclick="openForm('Zeenat Printed Lawn','5700')">Buy Now</button>
+            </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="product-card">
+            <div class="image-box">
+                <img src="images/u7.jpg" alt="Noor Casual Lawn">
+            </div>
+            <div class="product-info">
+                <h3>Noor Casual Lawn</h3>
+                <div class="product-meta">3-Piece Unstitched</div>
+                <div class="price">Rs. 5,400</div>
+                <button onclick="openForm('Noor Casual Lawn','5400')">Buy Now</button>
+            </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="product-card">
+            <div class="image-box">
+                <img src="images/u8.jpg" alt="Alina Printed Set">
+            </div>
+            <div class="product-info">
+                <h3>Alina Printed Set</h3>
+                <div class="product-meta">3-Piece Unstitched</div>
+                <div class="price">Rs. 5,600</div>
+                <button onclick="openForm('Alina Printed Set','5600')">Buy Now</button>
+            </div>
+        </div>
+
+        <!-- 9 -->
+        <div class="product-card">
+            <div class="image-box">
+                <img src="images/u9.jpg" alt="Gulnaz Lawn">
+            </div>
+            <div class="product-info">
+                <h3>Gulnaz Lawn</h3>
+                <div class="product-meta">3-Piece Unstitched</div>
+                <div class="price">Rs. 5,950</div>
+                <button onclick="openForm('Gulnaz Lawn','5950')">Buy Now</button>
+            </div>
+        </div>
+
+        <!-- 10 -->
+        <div class="product-card">
+            <div class="image-box">
+                <img src="images/u10.jpg" alt="Rangoli Printed Lawn">
+            </div>
+            <div class="product-info">
+                <h3>Rangoli Printed Lawn</h3>
+                <div class="product-meta">3-Piece Unstitched</div>
+                <div class="price">Rs. 5,850</div>
+                <button onclick="openForm('Rangoli Printed Lawn','5850')">Buy Now</button>
+            </div>
+        </div>
+
+        <!-- 11 -->
+        <div class="product-card">
+            <div class="image-box">
+                <span class="badge new">NEW</span>
+                <img src="images/u11.jpg" alt="Gulnaz Lawn">
+            </div>
+            <div class="product-info">
+                <h3>Gulnaz Lawn</h3>
+                <div class="product-meta">3-Piece Unstitched</div>
+                <div class="price">Rs. 5,950</div>
+                <button onclick="openForm('Gulnaz Lawn','5950')">Buy Now</button>
+            </div>
+        </div>
+
+        <!-- 12 -->
+        <div class="product-card">
+            <div class="image-box">
+                <img src="images/u12.jpg" alt="Rangoli Printed Lawn">
+            </div>
+            <div class="product-info">
+                <h3>Rangoli Printed Lawn</h3>
+                <div class="product-meta">3-Piece Unstitched</div>
+                <div class="price">Rs. 5,850</div>
+                <button onclick="openForm('Rangoli Printed Lawn','5850')">Buy Now</button>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ===== CATEGORY NAVIGATION ===== -->
+    <section class="category-nav">
+        <h3>Explore More Collections</h3>
+        <div class="cat-links">
+            <a href="unstitched.html" class="active">Unstitched</a>
+            <a href="luxury.html">Luxury</a>
+            <a href="sale.html">Sale</a>
+        </div>
+    </section>
+
+    <!-- ===== ORDER POPUP ===== -->
+    <div class="order-popup" id="orderPopup">
+        <div class="popup-content">
+            <span class="close-btn" onclick="closeForm()">×</span>
+            <h2>Complete Your Order</h2>
+            <p class="popup-sub">Fill in your details and we'll confirm via WhatsApp</p>
+            <div class="product-preview" id="popupProduct">Elara Printed Lawn — Rs. 5,500</div>
+
+            <input type="text" id="name" placeholder="Full Name" required>
+            <input type="text" id="phone" placeholder="Phone Number" required>
+            <input type="text" id="address" placeholder="Delivery Address" required>
+
+            <button class="confirm-btn" onclick="sendToWhatsApp()">Confirm Order via WhatsApp</button>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-logo">
+            LUXE <span>THREADS</span>
+        </div>
+        <div class="footer-social">
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="Facebook">👍</a>
+            <a href="#" aria-label="YouTube">▶️</a>
+            <a href="https://wa.me/923199608782" target="_blank" aria-label="WhatsApp">💬</a>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Luxe Threads Boutique — All rights reserved.
+        </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        let selectedProduct = '';
+        let selectedPrice = '';
+
+        function openForm(product, price) {
+            selectedProduct = product;
+            selectedPrice = price;
+            document.getElementById('popupProduct').textContent = product + ' — Rs. ' + price;
+            document.getElementById('orderPopup').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeForm() {
+            document.getElementById('orderPopup').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        document.getElementById('orderPopup').addEventListener('click', function(e) {
+            if (e.target === this) closeForm();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeForm();
+        });
+
+        function sendToWhatsApp() {
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const address = document.getElementById('address').value.trim();
+
+            if (!name || !phone || !address) {
+                alert('Please fill in all fields.');
+                return;
+            }
+
+            const message =
+                `🛍️ *New Order*%0A%0A` +
+                `👤 Name: ${encodeURIComponent(name)}%0A` +
+                `📞 Phone: ${encodeURIComponent(phone)}%0A` +
+                `🏠 Address: ${encodeURIComponent(address)}%0A` +
+                `👗 Product: ${encodeURIComponent(selectedProduct)}%0A` +
+                `💰 Price: Rs. ${encodeURIComponent(selectedPrice)}%0A%0A` +
+                `Thank you for shopping with Luxe Threads! ✨`;
+
+            const url = `https://wa.me/923199608782?text=${message}`;
+            window.open(url, '_blank');
+
+            closeForm();
+            document.getElementById('name').value = '';
+            document.getElementById('phone').value = '';
+            document.getElementById('address').value = '';
+        }
+
+        // Smooth scroll for "Explore Collection" button
+        document.querySelector('.shop-btn[href="#products"]')?.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector('#products');
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+
+        console.log('✨ Luxe Threads — Unstitched Collection');
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nooré LUXE | Unstitched Luxury</title>
+
+    <!-- Google Fonts for a premium look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fcfcfb;
+            color: #1a1a1a;
+            overflow-x: hidden;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f0ede8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c9a96e;
+            border-radius: 10px;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 60px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+            transition: 0.3s;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #1a1a1a;
+        }
+
+        .logo span {
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 5px;
+            color: #c9a96e;
+            display: inline-block;
+            margin-left: 4px;
+        }
+
+        nav {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #1a1a1a;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #c9a96e;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #c9a96e;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 40px 60px 60px 60px;
+            min-height: 88vh;
+            background: linear-gradient(165deg, #faf8f4 0%, #f2efe9 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 700px;
+            height: 700px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(201, 169, 110, 0.08) 0%, transparent 70%);
+            top: -200px;
+            right: -100px;
+            z-index: 0;
+        }
+
+        .hero-left {
+            flex: 1;
+            max-width: 580px;
+            position: relative;
+            z-index: 2;
+            animation: fadeUp 1s ease forwards;
+        }
+
+        .hero-left .tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #c9a96e;
+            background: rgba(201, 169, 110, 0.12);
+            padding: 6px 18px;
+            border-radius: 30px;
+            margin-bottom: 20px;
+        }
+
+        .hero-left h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 62px;
+            font-weight: 700;
+            line-height: 1.12;
+            color: #1a1a1a;
+            margin-bottom: 18px;
+        }
+
+        .hero-left h1 .highlight {
+            color: #c9a96e;
+            font-style: italic;
+        }
+
+        .hero-left p {
+            font-size: 17px;
+            font-weight: 300;
+            color: #5a5a5a;
+            line-height: 1.8;
+            margin-bottom: 32px;
+            max-width: 420px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .shop-btn {
+            background: #1a1a1a;
+            color: #fff;
+            padding: 15px 36px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            transition: 0.4s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .shop-btn:hover {
+            background: #c9a96e;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(201, 169, 110, 0.35);
+        }
+
+        .view-btn {
+            background: transparent;
+            color: #1a1a1a;
+            padding: 15px 36px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            border: 1.5px solid #1a1a1a;
+            transition: 0.4s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .view-btn:hover {
+            background: #1a1a1a;
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .hero-right {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+            position: relative;
+            z-index: 2;
+            animation: fadeUp 1.2s ease forwards;
+        }
+
+        .hero-right .image-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 460px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.10);
+            transition: 0.5s;
+        }
+
+        .hero-right .image-wrapper:hover {
+            transform: scale(1.01);
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.15);
+        }
+
+        .hero-right .image-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+            aspect-ratio: 3/4;
+        }
+
+        .hero-right .image-wrapper .floating-badge {
+            position: absolute;
+            bottom: 24px;
+            left: 24px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            padding: 12px 22px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a1a1a;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero-right .image-wrapper .floating-badge .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #c9a96e;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(0.85); }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== SECTION TITLES ===== */
+        .section-title {
+            text-align: center;
+            padding: 50px 20px 10px;
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            font-weight: 600;
+            color: #1a1a1a;
+            letter-spacing: 0.5px;
+        }
+
+        .section-title span {
+            color: #c9a96e;
+        }
+
+        .section-sub {
+            text-align: center;
+            font-size: 15px;
+            color: #777;
+            font-weight: 300;
+            margin-top: -6px;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        /* ===== FILTER BAR - REMOVED ===== */
+        .filter-bar {
+            display: none;
+        }
+
+        /* ===== PRODUCT GRID ===== */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 28px;
+            padding: 0 60px 60px 60px;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+        }
+
+        .image-box {
+            position: relative;
+            width: 100%;
+            padding-top: 125%;
+            overflow: hidden;
+            background: #f5f3ef;
+        }
+
+        .image-box img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .product-card:hover .image-box img {
+            transform: scale(1.06);
+        }
+
+        .image-box .badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: #1a1a1a;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 4px 14px;
+            border-radius: 30px;
+            z-index: 2;
+        }
+
+        .image-box .badge.sale {
+            background: #c9a96e;
+        }
+
+        .product-card .product-info {
+            padding: 16px 18px 18px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card h3 {
+            font-size: 15px;
+            font-weight: 500;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+            line-height: 1.4;
+        }
+
+        .product-card .product-meta {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 6px;
+        }
+
+        .product-card .price {
+            font-size: 17px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin: 6px 0 10px;
+        }
+
+        .product-card .price .old {
+            font-weight: 400;
+            color: #aaa;
+            text-decoration: line-through;
+            margin-right: 8px;
+            font-size: 14px;
+        }
+
+        .product-card .price .sale-price {
+            color: #c9a96e;
+        }
+
+        .product-card button {
+            margin-top: auto;
+            padding: 12px;
+            width: 100%;
+            background: #1a1a1a;
+            color: #fff;
+            border: none;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s ease;
+            letter-spacing: 0.3px;
+        }
+
+        .product-card button:hover {
+            background: #c9a96e;
+            transform: scale(1.02);
+            box-shadow: 0 8px 24px rgba(201, 169, 110, 0.3);
+        }
+
+        /* ===== CATEGORIES ===== */
+        .categories {
+            text-align: center;
+            padding: 60px 60px 80px;
+            background: #faf8f4;
+        }
+
+        .categories h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .categories .sub {
+            color: #777;
+            font-size: 15px;
+            font-weight: 300;
+            margin-bottom: 36px;
+        }
+
+        .cat-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .cat-grid .cat-card {
+            width: 240px;
+            padding: 40px 20px 32px;
+            background: #fff;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .cat-grid .cat-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+            background: #1a1a1a;
+            color: #fff;
+            border-color: #1a1a1a;
+        }
+
+        .cat-grid .cat-card .icon {
+            font-size: 38px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .cat-grid .cat-card h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .cat-grid .cat-card p {
+            font-size: 13px;
+            color: #999;
+            transition: 0.3s;
+        }
+
+        .cat-grid .cat-card:hover p {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: #1a1a1a;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 40px 60px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .footer .footer-logo span {
+            color: #c9a96e;
+        }
+
+        /* REMOVED footer-links */
+        .footer .footer-links {
+            display: none;
+        }
+
+        .footer .footer-social {
+            display: flex;
+            gap: 16px;
+        }
+
+        .footer .footer-social a {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 18px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer .footer-social a:hover {
+            color: #c9a96e;
+            transform: translateY(-2px);
+        }
+
+        .footer .footer-bottom {
+            width: 100%;
+            text-align: center;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.3);
+            padding-top: 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            margin-top: 12px;
+        }
+
+        /* ===== POPUP ===== */
+        .order-popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .popup-content {
+            background: #fff;
+            padding: 40px 36px 36px;
+            width: 380px;
+            max-width: 92%;
+            border-radius: 24px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.2);
+        }
+
+        .popup-content .close-btn {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            font-size: 28px;
+            font-weight: 300;
+            cursor: pointer;
+            color: #aaa;
+            transition: 0.3s;
+            line-height: 1;
+        }
+
+        .popup-content .close-btn:hover {
+            color: #1a1a1a;
+            transform: rotate(90deg);
+        }
+
+        .popup-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .popup-content .popup-sub {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .popup-content .product-preview {
+            background: #f5f3ef;
+            padding: 8px 14px;
+            border-radius: 40px;
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 500;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+        }
+
+        .popup-content input {
+            width: 100%;
+            padding: 13px 16px;
+            margin: 8px 0;
+            border: 1.5px solid #eae8e4;
+            border-radius: 12px;
+            font-size: 14px;
+            transition: 0.3s;
+            background: #fafaf9;
+            outline: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .popup-content input:focus {
+            border-color: #c9a96e;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(201, 169, 110, 0.1);
+        }
+
+        .popup-content .confirm-btn {
+            width: 100%;
+            padding: 14px;
+            background: #1a1a1a;
+            color: #fff;
+            border: none;
+            border-radius: 40px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+            letter-spacing: 0.3px;
+        }
+
+        .popup-content .confirm-btn:hover {
+            background: #c9a96e;
+            box-shadow: 0 8px 28px rgba(201, 169, 110, 0.3);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1100px) {
+            .products {
+                grid-template-columns: repeat(3, 1fr);
+                padding: 0 30px 40px;
+                gap: 20px;
+            }
+            .hero {
+                padding: 30px 30px 50px;
+                flex-direction: column;
+                text-align: center;
+                min-height: auto;
+            }
+            .hero-left {
+                max-width: 100%;
+                margin-bottom: 30px;
+            }
+            .hero-left p {
+                max-width: 100%;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .hero-right .image-wrapper {
+                max-width: 360px;
+                margin: 0 auto;
+            }
+            .hero::before {
+                display: none;
+            }
+            .header {
+                padding: 14px 30px;
+            }
+            .categories {
+                padding: 40px 30px 60px;
+            }
+            .cat-grid .cat-card {
+                width: 200px;
+                padding: 30px 16px 26px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+                padding: 0 16px 30px;
+                gap: 16px;
+            }
+            .hero-left h1 {
+                font-size: 38px;
+            }
+            .hero {
+                padding: 20px 16px 36px;
+            }
+            .hero-right .image-wrapper {
+                max-width: 280px;
+            }
+            .header {
+                flex-direction: column;
+                gap: 10px;
+                padding: 12px 16px;
+            }
+            nav {
+                gap: 16px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            nav a {
+                font-size: 13px;
+            }
+            .section-title {
+                font-size: 26px;
+                padding: 30px 16px 6px;
+            }
+            .categories h2 {
+                font-size: 26px;
+            }
+            .cat-grid {
+                gap: 16px;
+            }
+            .cat-grid .cat-card {
+                width: 160px;
+                padding: 24px 12px 20px;
+            }
+            .cat-grid .cat-card .icon {
+                font-size: 28px;
+            }
+            .cat-grid .cat-card h4 {
+                font-size: 15px;
+            }
+            .footer {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px 16px 20px;
+                gap: 16px;
+            }
+            .footer .footer-social {
+                justify-content: center;
+            }
+            .popup-content {
+                padding: 30px 20px 24px;
+            }
+            .hero-right .image-wrapper .floating-badge {
+                bottom: 16px;
+                left: 16px;
+                padding: 8px 14px;
+                font-size: 11px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+                padding: 0 10px 20px;
+            }
+            .product-card .product-info {
+                padding: 10px 10px 12px;
+            }
+            .product-card h3 {
+                font-size: 13px;
+            }
+            .product-card .price {
+                font-size: 14px;
+            }
+            .product-card button {
+                font-size: 11px;
+                padding: 10px;
+            }
+            .hero-left h1 {
+                font-size: 30px;
+            }
+            .hero-left p {
+                font-size: 15px;
+            }
+            .shop-btn,
+            .view-btn {
+                padding: 12px 22px;
+                font-size: 13px;
+            }
+            .cat-grid .cat-card {
+                width: 140px;
+                padding: 18px 8px 16px;
+            }
+            .cat-grid .cat-card .icon {
+                font-size: 22px;
+            }
+            .cat-grid .cat-card h4 {
+                font-size: 13px;
+            }
+            .cat-grid .cat-card p {
+                font-size: 11px;
+            }
+        }
+    </style>
+
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <div class="logo">
+            Nooré <span>LUXE</span>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="unstitched.html">Unstitched</a>
+            <a href="luxury.html">Luxury</a>
+            <a href="sale.html">Sale</a>
+            <a href="https://wa.me/923199608782" target="_blank">Contact</a>
+        </nav>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+
+        <div class="hero-left">
+            <span class="tag">✦ New Arrivals 2026</span>
+            <h1>
+                Luxury That <br />
+                <span class="highlight">Defines You</span>
+            </h1>
+            <p>
+                Premium Unstitched &amp; Luxury 3-Piece Suits<br />
+                Crafted for Elegance &amp; Style
+            </p>
+            <div class="hero-buttons">
+                <a href="#products" class="shop-btn">✦ Shop Collection</a>
+                <a href="sale.html" class="view-btn">View Sale</a>
+            </div>
+        </div>
+
+        <div class="hero-right">
+            <div class="image-wrapper">
+                 <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=600&h=800&fit=crop&crop=center" alt="Luxury Suit" />
+                <div class="floating-badge">
+                    <span class="dot"></span>
+                    Premium Quality
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ===== FILTER BAR - REMOVED ===== -->
+
+    <!-- ===== SECTION TITLE ===== -->
+    <h2 class="section-title">Our <span>Collection</span></h2>
+    <p class="section-sub">— Timeless elegance, crafted for you —</p>
+
+    <!-- ===== PRODUCT GRID ===== -->
+    <section class="products" id="products">
+
+        <!-- Product 1 -->
+        <div class="product-card">
+            <div class="image-box">
+                <span class="badge sale">SALE</span>
+                <img src="images/suit1.jpg" alt="Ayla Luxury Lawn" />
+            </div>
+            <div class="product-info">
+                <h3>Ayla Luxury Lawn</h3>
+                <div class="product-meta">3-Piece Unstitched</div>
+                <div class="price"><span class="old">Rs. 8,500</span> <span class="sale-price">Rs. 6,999</span></div>
+                <button onclick="openForm('Ayla Luxury Lawn','6999')">Buy Now</button>
+            </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card">
+            <div class="image-box">
+                <img src="images/suit2.jpg" alt="Aroob Silk Collection" />
+            </div>
+            <div class="product-info">
+                <h3>Aroob Silk Collection</h3>
+                <div class="product-meta">3-Piece Luxury</div>
+                <div class="price">Rs. 11,000</div>
+                <button onclick="openForm('Aroob Silk Collection','11000')">Buy Now</button>
+            </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card">
+            <div class="image-box">
+                <span class="badge sale">SALE</span>
+                <img src="images/suit3.jpg" alt="Khuwaab Embroidered" />
+            </div>
+            <div class="product-info">
+                <h3>Khuwaab Embroidered Lawn</h3>
+                <div class="product-meta">3-Piece Unstitched</div>
+                <div class="price"><span class="old">Rs. 7,500</span> <span class="sale-price">Rs. 6,899</span></div>
+                <button onclick="openForm('Khuwaab Embroidered Lawn','6899')">Buy Now</button>
+            </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card">
+            <div class="image-box">
+                <img src="images/suit4.jpg" alt="Bebo Chikankari" />
+            </div>
+            <div class="product-info">
+                <h3>Bebo Chikankari</h3>
+                <div class="product-meta">3-Piece Luxury</div>
+                <div class="price">Rs. 5,999</div>
+                <button onclick="openForm('Bebo Chikankari','5999')">Buy Now</button>
+            </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="product-card">
+            <div class="image-box">
+                <img src="images/suit5.jpg" alt="Noor Festive Lawn" />
+            </div>
+            <div class="product-info">
+                <h3>Noor Festive Lawn</h3>
+                <div class="product-meta">3-Piece Unstitched</div>
+                <div class="price">Rs. 7,200</div>
+                <button onclick="openForm('Noor Festive Lawn','7200')">Buy Now</button>
+            </div>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="product-card">
+            <div class="image-box">
+                <span class="badge sale">SALE</span>
+                <img src="images/suit6.jpg" alt="Meher Luxe Edition" />
+            </div>
+            <div class="product-info">
+                <h3>Meher Luxe Edition</h3>
+                <div class="product-meta">3-Piece Luxury</div>
+                <div class="price"><span class="old">Rs. 9,000</span> <span class="sale-price">Rs. 7,800</span></div>
+                <button onclick="openForm('Meher Luxe Edition','7800')">Buy Now</button>
+            </div>
+        </div>
+
+        <!-- Product 7 -->
+        <div class="product-card">
+            <div class="image-box">
+                <img src="images/suit7.jpg" alt="Rangrez Collection" />
+            </div>
+            <div class="product-info">
+                <h3>Rangrez Collection</h3>
+                <div class="product-meta">3-Piece Unstitched</div>
+                <div class="price">Rs. 6,300</div>
+                <button onclick="openForm('Rangrez Collection','6300')">Buy Now</button>
+            </div>
+        </div>
+
+        <!-- Product 8 -->
+        <div class="product-card">
+            <div class="image-box">
+                <img src="images/suit8.jpg" alt="Zoya Embroidered Set" />
+            </div>
+            <div class="product-info">
+                <h3>Zoya Embroidered Set</h3>
+                <div class="product-meta">3-Piece Luxury</div>
+                <div class="price">Rs. 8,999</div>
+                <button onclick="openForm('Zoya Embroidered Set','8999')">Buy Now</button>
+            </div>
+        </div>
+
+        <!-- Product 9 -->
+        <div class="product-card">
+            <div class="image-box">
+                <img src="images/suit9.jpg" alt="Sana Festive Lawn" />
+            </div>
+            <div class="product-info">
+                <h3>Sana Festive Lawn</h3>
+                <div class="product-meta">3-Piece Unstitched</div>
+                <div class="price">Rs. 6,200</div>
+                <button onclick="openForm('Sana Festive Lawn','6200')">Buy Now</button>
+            </div>
+        </div>
+
+        <!-- Product 10 -->
+        <div class="product-card">
+            <div class="image-box">
+                <img src="images/suit10.jpg" alt="Zarqash Printed Lawn" />
+            </div>
+            <div class="product-info">
+                <h3>Zarqash Printed Lawn</h3>
+                <div class="product-meta">3-Piece Unstitched</div>
+                <div class="price">Rs. 5,950</div>
+                <button onclick="openForm('Zarqash Printed Lawn','5950')">Buy Now</button>
+            </div>
+        </div>
+
+        <!-- Product 11 -->
+        <div class="product-card">
+            <div class="image-box">
+                <span class="badge sale">SALE</span>
+                <img src="images/suit11.jpg" alt="Noor Jahan Embroidered" />
+            </div>
+            <div class="product-info">
+                <h3>Noor Jahan Embroidered</h3>
+                <div class="product-meta">3-Piece Luxury</div>
+                <div class="price"><span class="old">Rs. 7,500</span> <span class="sale-price">Rs. 6,700</span></div>
+                <button onclick="openForm('Noor Jahan Embroidered','6700')">Buy Now</button>
+            </div>
+        </div>
+
+        <!-- Product 12 -->
+        <div class="product-card">
+            <div class="image-box">
+                <img src="images/suit12.jpg" alt="Mah Noor Lawn" />
+            </div>
+            <div class="product-info">
+                <h3>Mah Noor Lawn Collection</h3>
+                <div class="product-meta">3-Piece Unstitched</div>
+                <div class="price">Rs. 6,400</div>
+                <button onclick="openForm('Mah Noor Lawn Collection','6400')">Buy Now</button>
+            </div>
+        </div>
+
+        <!-- Product 13 -->
+        <div class="product-card">
+            <div class="image-box">
+                <img src="images/suit13.jpg" alt="Gul Bahar Summer Lawn" />
+            </div>
+            <div class="product-info">
+                <h3>Gul Bahar Summer Lawn</h3>
+                <div class="product-meta">3-Piece Unstitched</div>
+                <div class="price">Rs. 5,800</div>
+                <button onclick="openForm('Gul Bahar Summer Lawn','5800')">Buy Now</button>
+            </div>
+        </div>
+
+        <!-- Product 14 -->
+        <div class="product-card">
+            <div class="image-box">
+                <span class="badge sale">SALE</span>
+                <img src="images/suit14.jpg" alt="Rang Mahal Designer" />
+            </div>
+            <div class="product-info">
+                <h3>Rang Mahal Designer Suit</h3>
+                <div class="product-meta">3-Piece Luxury</div>
+                <div class="price"><span class="old">Rs. 8,000</span> <span class="sale-price">Rs. 6,900</span></div>
+                <button onclick="openForm('Rang Mahal Designer Suit','6900')">Buy Now</button>
+            </div>
+        </div>
+
+        <!-- Product 15 -->
+        <div class="product-card">
+            <div class="image-box">
+                <img src="images/suit15.jpg" alt="Meherbaan Lawn Edition" />
+            </div>
+            <div class="product-info">
+                <h3>Meherbaan Lawn Edition</h3>
+                <div class="product-meta">3-Piece Unstitched</div>
+                <div class="price">Rs. 6,300</div>
+                <button onclick="openForm('Meherbaan Lawn Edition','6300')">Buy Now</button>
+            </div>
+        </div>
+
+        <!-- Product 16 -->
+        <div class="product-card">
+            <div class="image-box">
+                <img src="images/suit16.jpg" alt="Falak Naz Premium Lawn" />
+            </div>
+            <div class="product-info">
+                <h3>Falak Naz Premium Lawn</h3>
+                <div class="product-meta">3-Piece Unstitched</div>
+                <div class="price">Rs. 6,800</div>
+                <button onclick="openForm('Falak Naz Premium Lawn','6800')">Buy Now</button>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ===== CATEGORIES ===== -->
+    <section class="categories">
+        <h2>Shop By Category</h2>
+        <p class="sub">— Discover your perfect style —</p>
+        <div class="cat-grid">
+            <div class="cat-card" onclick="location.href='unstitched.html'">
+                <span class="icon">🧵</span>
+                <h4>Unstitched</h4>
+                <p>Premium fabrics</p>
+            </div>
+            <div class="cat-card" onclick="location.href='luxury.html'">
+                <span class="icon">✨</span>
+                <h4>Luxury</h4>
+                <p>Exclusive designs</p>
+            </div>
+            <div class="cat-card" onclick="location.href='sale.html'">
+                <span class="icon">🏷️</span>
+                <h4>Sale</h4>
+                <p>Limited offers</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ORDER POPUP ===== -->
+    <div class="order-popup" id="orderPopup">
+        <div class="popup-content">
+            <span class="close-btn" onclick="closeForm()">×</span>
+            <h2>Complete Your Order</h2>
+            <p class="popup-sub">Fill in your details and we'll confirm via WhatsApp</p>
+            <div class="product-preview" id="popupProduct">Ayla Luxury Lawn — Rs. 6,999</div>
+
+            <input type="text" id="name" placeholder="Full Name" required />
+            <input type="text" id="phone" placeholder="Phone Number" required />
+            <input type="text" id="address" placeholder="Delivery Address" required />
+
+            <button class="confirm-btn" onclick="sendToWhatsApp()">Confirm Order via WhatsApp</button>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-logo">
+            Nooré <span>LUXE</span>
+        </div>
+        <!-- REMOVED footer-links -->
+        <div class="footer-social">
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="Facebook">👍</a>
+            <a href="#" aria-label="YouTube">▶️</a>
+            <a href="https://wa.me/923199608782" target="_blank" aria-label="WhatsApp">💬</a>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Luxe Threads Boutique — All rights reserved.
+        </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        let selectedProduct = '';
+        let selectedPrice = '';
+
+        function openForm(product, price) {
+            selectedProduct = product;
+            selectedPrice = price;
+            document.getElementById('popupProduct').textContent = product + ' — Rs. ' + price;
+            document.getElementById('orderPopup').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeForm() {
+            document.getElementById('orderPopup').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        document.getElementById('orderPopup').addEventListener('click', function(e) {
+            if (e.target === this) closeForm();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeForm();
+        });
+
+        function sendToWhatsApp() {
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const address = document.getElementById('address').value.trim();
+
+            if (!name || !phone || !address) {
+                alert('Please fill in all fields.');
+                return;
+            }
+
+            const message =
+                `🛍️ *New Order*%0A%0A` +
+                `👤 Name: ${encodeURIComponent(name)}%0A` +
+                `📞 Phone: ${encodeURIComponent(phone)}%0A` +
+                `🏠 Address: ${encodeURIComponent(address)}%0A` +
+                `👗 Product: ${encodeURIComponent(selectedProduct)}%0A` +
+                `💰 Price: Rs. ${encodeURIComponent(selectedPrice)}%0A%0A` +
+                `Thank you for shopping with Nooré LUXE! ✨`;
+
+            const url = `https://wa.me/923199608782?text=${message}`;
+            window.open(url, '_blank');
+
+            closeForm();
+            document.getElementById('name').value = '';
+            document.getElementById('phone').value = '';
+            document.getElementById('address').value = '';
+        }
+
+        document.querySelector('.shop-btn[href="#products"]')?.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector('#products');
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+
+        console.log('✨ Nooré LUXE — Luxury fashion at your fingertips.');
+    </script>
+
+</body>
+</html>
